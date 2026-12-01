@@ -1,0 +1,566 @@
+{
+ "actions": {
+  "0": {
+   "name": "Do_Nothing",
+   "mask": 0,
+   "x": 0
+  },
+  "1": {
+   "name": "Create_Unit",
+   "mask": 282024917729754,
+   "x": 16908352
+  },
+  "2": {
+   "name": "Debug_Echo",
+   "mask": 65536,
+   "x": 0
+  },
+  "3": {
+   "name": "Move_Units",
+   "mask": 50331728,
+   "x": 16777280
+  },
+  "4": {
+   "name": "Move_Units_OnPath",
+   "mask": 33570880,
+   "x": 0
+  },
+  "5": {
+   "name": "Remove_Units",
+   "mask": 0,
+   "x": 0
+  },
+  "6": {
+   "name": "Attack_Move_Units",
+   "mask": 80,
+   "x": 0
+  },
+  "7": {
+   "name": "Attack_Move_Units_OnPath",
+   "mask": 16448,
+   "x": 0
+  },
+  "8": {
+   "name": "Debug_Pause",
+   "mask": 0,
+   "x": 0
+  },
+  "9": {
+   "name": "Set_Variable",
+   "mask": 67111936,
+   "x": 0
+  },
+  "10": {
+   "name": "Set_Variable_Auto_Increment",
+   "mask": 3072,
+   "x": 0
+  },
+  "11": {
+   "name": "Call_External_Help",
+   "mask": 16911410,
+   "x": 131072
+  },
+  "12": {
+   "name": "Set_External_Help",
+   "mask": 67109922,
+   "x": 0
+  },
+  "13": {
+   "name": "Modify_Unit",
+   "mask": 0,
+   "x": 0
+  },
+  "14": {
+   "name": "Show_Hide_Units",
+   "mask": 33554432,
+   "x": 0
+  },
+  "15": {
+   "name": "Stop_Units",
+   "mask": 0,
+   "x": 0
+  },
+  "16": {
+   "name": "Teleport_Units",
+   "mask": 16777232,
+   "x": 0
+  },
+  "17": {
+   "name": "Wait",
+   "mask": 2098176,
+   "x": 0
+  },
+  "18": {
+   "name": "Start_Stop_Effects",
+   "mask": 41943040,
+   "x": 0
+  },
+  "19": {
+   "name": "Preserve_Trigger",
+   "mask": 0,
+   "x": 0
+  },
+  "20": {
+   "name": "Clear_Found_Units",
+   "mask": 0,
+   "x": 0
+  },
+  "21": {
+   "name": "Show_Objective",
+   "mask": 536870912,
+   "x": 0
+  },
+  "22": {
+   "name": "Set_Objective_Status",
+   "mask": 805306368,
+   "x": 0
+  },
+  "23": {
+   "name": "Enable_Disable_Night",
+   "mask": 33554432,
+   "x": 0
+  },
+  "24": {
+   "name": "Enable_Disable_Light",
+   "mask": 33554432,
+   "x": 0
+  },
+  "25": {
+   "name": "Show_Local_Fading_Message",
+   "mask": 65536,
+   "x": 0
+  },
+  "26": {
+   "name": "Reserved1",
+   "mask": 65536,
+   "x": 0
+  },
+  "27": {
+   "name": "Skill_Activate",
+   "mask": 1073741824,
+   "x": 0
+  },
+  "28": {
+   "name": "Skill_Use_At",
+   "mask": 16,
+   "x": 0
+  },
+  "29": {
+   "name": "Skill_Use_On",
+   "mask": 2147483648,
+   "x": 0
+  },
+  "30": {
+   "name": "Skill_Switch",
+   "mask": 33554432,
+   "x": 0
+  },
+  "31": {
+   "name": "Counter_Text",
+   "mask": 65536,
+   "x": 0
+  },
+  "32": {
+   "name": "Counter_Hide",
+   "mask": 0,
+   "x": 0
+  },
+  "33": {
+   "name": "Produce_InFactory",
+   "mask": 103079215104,
+   "x": 64
+  },
+  "34": {
+   "name": "Set_Mission_End",
+   "mask": 0,
+   "x": 0
+  },
+  "35": {
+   "name": "Set_Mission_Win_Flag",
+   "mask": 4398046511104,
+   "x": 0
+  },
+  "36": {
+   "name": "Set_Mission_Lose_Flag",
+   "mask": 4398046511104,
+   "x": 0
+  },
+  "37": {
+   "name": "Reserved2",
+   "mask": 32768,
+   "x": 0
+  },
+  "38": {
+   "name": "Create_Object",
+   "mask": 137438953488,
+   "x": 16777216
+  },
+  "39": {
+   "name": "Unload_Units",
+   "mask": 0,
+   "x": 0
+  },
+  "40": {
+   "name": "Display_Objectives",
+   "mask": 0,
+   "x": 0
+  },
+  "41": {
+   "name": "Board_Units",
+   "mask": 0,
+   "x": 0
+  },
+  "42": {
+   "name": "Set_HP",
+   "mask": 100664320,
+   "x": 0
+  },
+  "43": {
+   "name": "Affect_Units",
+   "mask": 1099545182208,
+   "x": 0
+  },
+  "44": {
+   "name": "Play_Movie",
+   "mask": 33587200,
+   "x": 0
+  },
+  "45": {
+   "name": "Set_Object_State",
+   "mask": 2199023255552,
+   "x": 0
+  },
+  "46": {
+   "name": "Store_Units",
+   "mask": 0,
+   "x": 0
+  },
+  "47": {
+   "name": "Set_Variable_Rnd",
+   "mask": 2100224,
+   "x": 0
+  },
+  "48": {
+   "name": "Skill_Enable_Disable",
+   "mask": 17592186044416,
+   "x": 0
+  },
+  "49": {
+   "name": "Show_Team_Scores_RUSH",
+   "mask": 0,
+   "x": 0
+  },
+  "50": {
+   "name": "Show_Team_Scores_DOMINATION",
+   "mask": 0,
+   "x": 0
+  },
+  "51": {
+   "name": "Set_Weather",
+   "mask": 1049600,
+   "x": 0
+  },
+  "52": {
+   "name": "Teleport_Units_To_Waypoint",
+   "mask": 16794624,
+   "x": 0
+  },
+  "53": {
+   "name": "Set_AIBase",
+   "mask": 80,
+   "x": 0
+  },
+  "54": {
+   "name": "ClearCommand",
+   "mask": 64,
+   "x": 0
+  },
+  "55": {
+   "name": "Map_Music",
+   "mask": 35184372088832,
+   "x": 0
+  },
+  "56": {
+   "name": "Set_Bufficon",
+   "mask": 35652608,
+   "x": 0
+  },
+  "57": {
+   "name": "Focus_Camera_On_Location",
+   "mask": 16,
+   "x": 0
+  },
+  "58": {
+   "name": "Focus_Camera_On_Unit",
+   "mask": 0,
+   "x": 0
+  },
+  "59": {
+   "name": "Add_Bonus_Resource",
+   "mask": 0,
+   "x": 0
+  },
+  "60": {
+   "name": "Set_Core_Units",
+   "mask": 33554432,
+   "x": 0
+  },
+  "61": {
+   "name": "Set_Building_Lock",
+   "mask": 33685504,
+   "x": 0
+  },
+  "62": {
+   "name": "Show_Local_Hint_Message",
+   "mask": 4398046576640,
+   "x": 0
+  },
+  "63": {
+   "name": "Level_Up",
+   "mask": 0,
+   "x": 0
+  },
+  "64": {
+   "name": "Highlight_UI_Button",
+   "mask": 2098176,
+   "x": 0
+  },
+  "65": {
+   "name": "Set_Ammo",
+   "mask": 100664320,
+   "x": 0
+  },
+  "66": {
+   "name": "Play_Narration",
+   "mask": 32768,
+   "x": 0
+  },
+  "67": {
+   "name": "Stop_Narration",
+   "mask": 0,
+   "x": 0
+  },
+  "68": {
+   "name": "Set_Max_Resource",
+   "mask": 0,
+   "x": 0
+  },
+  "69": {
+   "name": "Attack_Ground",
+   "mask": 33554448,
+   "x": 0
+  },
+  "70": {
+   "name": "Sub_Resource",
+   "mask": 0,
+   "x": 0
+  },
+  "71": {
+   "name": "Follow_Unit_With_Camera",
+   "mask": 0,
+   "x": 0
+  },
+  "72": {
+   "name": "Set_Equal_Resource",
+   "mask": 0,
+   "x": 0
+  },
+  "73": {
+   "name": "Move_Units_RndLocation",
+   "mask": 50331728,
+   "x": 16777280
+  },
+  "74": {
+   "name": "Play_Syncronised_Narration",
+   "mask": 4398046609408,
+   "x": 0
+  }
+ },
+ "conds": {
+  "0": {
+   "name": "Always",
+   "mask": 0,
+   "x": 0
+  },
+  "1": {
+   "name": "Never",
+   "mask": 0,
+   "x": 0
+  },
+  "2": {
+   "name": "Compare_Variable_To_Const",
+   "mask": 4096,
+   "x": 0
+  },
+  "3": {
+   "name": "Compare_Variable_To_Variable",
+   "mask": 8192,
+   "x": 0
+  },
+  "4": {
+   "name": "Find_Units_At",
+   "mask": 4194326,
+   "x": 0
+  },
+  "5": {
+   "name": "Owner_Of_TriggeringUnit",
+   "mask": 0,
+   "x": 0
+  },
+  "6": {
+   "name": "Owner_Of_TriggeringUnit2",
+   "mask": 0,
+   "x": 0
+  },
+  "7": {
+   "name": "Type_Of_TriggeringUnit",
+   "mask": 0,
+   "x": 0
+  },
+  "8": {
+   "name": "Type_Of_TriggeringUnit2",
+   "mask": 0,
+   "x": 0
+  },
+  "9": {
+   "name": "Put_TriggeringUnit",
+   "mask": 0,
+   "x": 0
+  },
+  "10": {
+   "name": "Put_TriggeringUnit2",
+   "mask": 0,
+   "x": 0
+  },
+  "11": {
+   "name": "Location_Of_TriggeringUnit",
+   "mask": 16,
+   "x": 0
+  },
+  "12": {
+   "name": "Location_Of_TriggeringUnit2",
+   "mask": 16,
+   "x": 0
+  },
+  "13": {
+   "name": "Find_Units_By_ScriptID",
+   "mask": 131090,
+   "x": 0
+  },
+  "14": {
+   "name": "Find_Units_In_AIGroup",
+   "mask": 4194384,
+   "x": 0
+  },
+  "15": {
+   "name": "Find_Buildings_By_ScriptID",
+   "mask": 131072,
+   "x": 0
+  },
+  "16": {
+   "name": "Triggering_Unit_Is_In_AIGroup",
+   "mask": 64,
+   "x": 0
+  },
+  "17": {
+   "name": "Switch_Found_Units",
+   "mask": 0,
+   "x": 0
+  },
+  "18": {
+   "name": "ScriptID_Of_TriggeringUnit",
+   "mask": 131072,
+   "x": 0
+  },
+  "19": {
+   "name": "ScriptID_Of_TriggeringUnit2",
+   "mask": 131072,
+   "x": 0
+  },
+  "20": {
+   "name": "Compare_Variable_To_Rnd",
+   "mask": 8796093026304,
+   "x": 0
+  },
+  "21": {
+   "name": "Enemy_Spotted",
+   "mask": 18,
+   "x": 0
+  },
+  "22": {
+   "name": "Nation_Of_TriggeringUnit",
+   "mask": 0,
+   "x": 0
+  },
+  "23": {
+   "name": "Nation_Of_TriggeringUnit2",
+   "mask": 0,
+   "x": 0
+  },
+  "24": {
+   "name": "Owner_Of_Unit",
+   "mask": 0,
+   "x": 0
+  },
+  "25": {
+   "name": "Count_Units",
+   "mask": 18,
+   "x": 0
+  },
+  "26": {
+   "name": "Count_Factories",
+   "mask": 18,
+   "x": 0
+  },
+  "27": {
+   "name": "Find_Group_Members",
+   "mask": 1266637395197968,
+   "x": 0
+  },
+  "28": {
+   "name": "Find_Unit_In_Group",
+   "mask": 1125899906842624,
+   "x": 0
+  },
+  "29": {
+   "name": "Unit_Is_Selected",
+   "mask": 0,
+   "x": 0
+  },
+  "30": {
+   "name": "Unit_Is_Not_Selected",
+   "mask": 0,
+   "x": 0
+  },
+  "31": {
+   "name": "Last_Owner_of_Triggering_Unit",
+   "mask": 0,
+   "x": 0
+  },
+  "32": {
+   "name": "Difficulty_Is_Easy",
+   "mask": 0,
+   "x": 0
+  },
+  "33": {
+   "name": "Difficulty_Is_Medium",
+   "mask": 0,
+   "x": 0
+  },
+  "34": {
+   "name": "Difficulty_Is_Hard",
+   "mask": 0,
+   "x": 0
+  },
+  "35": {
+   "name": "Find_Special_Unit",
+   "mask": 1125899906842642,
+   "x": 0
+  },
+  "36": {
+   "name": "Narration_Has_Ended",
+   "mask": 0,
+   "x": 0
+  }
+ }
+}

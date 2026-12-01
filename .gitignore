@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+out/
+install_log.txt
+*.map
+*.zip
