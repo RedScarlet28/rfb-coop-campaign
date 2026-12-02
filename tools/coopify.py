@@ -19,6 +19,9 @@ What it does to a mission (all data-level, no engine changes):
      allows a single color ("Use a color that can be found on the map").
   6. Writes '(N) <name>.map' plus '(N) <name>.ini' (lobby map info) for multimaps\\Cooperative and prints a report with risks
      (Unit selected events/conditions etc.).
+  7. Extras (coop_extras.py): a starting army file '(N) <name>.army' built from the mission's single-player
+     unit-picker data (lobby "Your starting army's size" = Low/Average/High), and a difficulty banner
+     (a local message per PC, with its own '(N) <name>.txt' localization file).
 
 Formats: see pak.py, mapf.py, triggers.py (trigger layout reverse-engineered from Editor_gold.exe).
 """
@@ -36,6 +39,7 @@ import mapf      # noqa: E402
 import pak       # noqa: E402
 import triggers  # noqa: E402
 import loc2      # noqa: E402
+import coop_extras  # noqa: E402
 
 TYPES = json.load(open(os.path.join(HERE, 'trigger_types.json')))
 ACT_NAME = {int(k): v['name'] for k, v in TYPES['actions'].items()}
@@ -384,7 +388,20 @@ def lobby_info(data, base, humans):
     if objs:
         txt += ' Objectives: ' + '; '.join(objs) + '.'
     txt = re.sub(r'<[^>]*>|%[^%]*%', '', txt)
+    txt += (" Starting army (lobby: Your starting army's size): Low = the single-player army split between you,"
+            " Average = the full single-player army each, High = more."
+            " Difficulty = the one last picked in Single Player > Campaign on each PC (Easy if never opened);"
+            " all players must use the same one.")
     return '[Default]\r\n\r\nMulti map info = ' + txt + '\r\n'
+
+
+def all_mission_names():
+    root = game_root()
+    names = [os.path.splitext(os.path.basename(e['name']))[0] for e in pak.load(os.path.join(root, 'system.pak'))
+             if e['size'] and re.match(r'maps/(german|russian|western|french)campaign/', e['name'])]
+    names += ['system-rftb.pak:' + e['name'] for e in pak.load(os.path.join(root, 'system-rftb.pak'))
+              if e['size'] and re.match(r'maps/(german|western)/add_', e['name'])]
+    return names
 
 
 def list_missions():
@@ -407,11 +424,12 @@ def main():
                     help='what to do with Create_Unit/Call_External_Help for player 1 (default alternate)')
     ap.add_argument('--keep-movies', action='store_true', help='keep in-mission AVI cutscenes enabled')
     ap.add_argument('--no-sync-narration', action='store_true')
-    ap.add_argument('-o', '--out', help='output folder (default: ..\out\multimaps\Cooperative; with --install only the game folder)')
+    ap.add_argument('-o', '--out', help=r'output folder (default: ..\out\multimaps\Cooperative; with --install only the game folder)')
     ap.add_argument('--install', action='store_true', help='also copy results to <game>\\multimaps\\Cooperative')
     ap.add_argument('--prefix', default='Coop ', help="name prefix after '(N) '")
     ap.add_argument('--game', help='game folder (default: found automatically)')
-    ap.add_argument('--uninstall', action='store_true', help="delete installed '(N) <prefix>*' maps and .ini files")
+    ap.add_argument('--uninstall', action='store_true', help="delete installed '(N) <prefix>*' maps and their .ini/.army/.txt files")
+    ap.add_argument('--no-extras', action='store_true', help='skip the starting army and the difficulty banner')
     a = ap.parse_args()
     global GAME_DIR
     GAME_DIR = a.game
@@ -421,7 +439,7 @@ def main():
         inst = os.path.join(game_root(), 'multimaps', 'Cooperative')
         gone = []
         for fn in sorted(os.listdir(inst)) if os.path.isdir(inst) else []:
-            if re.fullmatch(r'\([234]\) ' + re.escape(a.prefix) + r'.+\.(map|ini)', fn, re.I):
+            if re.fullmatch(r'\([234]\) ' + re.escape(a.prefix) + r'.+\.(map|ini|army|txt)', fn, re.I):
                 os.remove(os.path.join(inst, fn))
                 gone.append(fn)
         print(f'removed {len(gone)} files from {inst}')
@@ -440,6 +458,7 @@ def main():
     if a.out is None and not a.install:
         a.out = os.path.join(HERE, '..', 'out', 'multimaps', 'Cooperative')
     inst = os.path.join(game_root(), 'multimaps', 'Cooperative')
+    lookup = coop_extras.make_lookup(game_root(), load_map, all_mission_names())
     for src in names:
         data, base = load_map(src)
         rep = Report()
@@ -450,12 +469,25 @@ def main():
             print(f'!! {src}: FAILED: {ex}')
             continue
         fn = f'({a.players}) {a.prefix}{base}.map'
+        extra_files = {}
+        if not a.no_extras:
+            out, xf, notes = coop_extras.apply(out, data, fn[:-4], a.players, game_root(), lookup, base)
+            for n in notes:
+                if n.startswith('WARN '):
+                    rep.w(n[5:])
+                else:
+                    rep(n)
+            extra_files['.army'] = xf['army'].encode('latin1', 'replace')
+            if xf['loc'] is not None:
+                extra_files['.txt'] = xf['loc'].encode('latin1', 'replace')
         ini = lobby_info(data, base, a.players).encode('latin1', 'replace')
         ifn = fn[:-4] + '.ini'
         for d in ([a.out] if a.out else []) + ([inst] if a.install else []):
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, fn), 'wb').write(out)
             open(os.path.join(d, ifn), 'wb').write(ini)
+            for ext, blob in extra_files.items():
+                open(os.path.join(d, fn[:-4] + ext), 'wb').write(blob)
         print(f'== {src} -> {fn} ({len(out):,} bytes)')
         for l in rep.lines:
             print('   ', l)

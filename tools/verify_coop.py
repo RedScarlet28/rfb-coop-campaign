@@ -20,6 +20,7 @@ import coopify  # noqa: E402
 import mapf     # noqa: E402
 import triggers  # noqa: E402
 import loc2     # noqa: E402
+import coop_extras  # noqa: E402
 
 GAMEPLAY = {'PLY3', 'PLY4', 'PLY5', 'PLY7', 'ENTS', 'TRI3'}
 
@@ -181,6 +182,63 @@ def check(src, out, humans, perm):
     return errs
 
 
+def check_extras(before, after, files, humans, stem):
+    """coop_extras.apply may only: point YMRA at the army file, point LocalizationFile at the map's own
+    .txt (which must hold the original text plus the banner ids), raise MaxOfficers, and append the
+    three banner triggers."""
+    errs = []
+    _, cb = mapf.split(before)
+    _, ca = mapf.split(after)
+    if [t for t, _ in cb] != [t for t, _ in ca]:
+        return ['extras: chunk order changed']
+    for (t, x), (_, y) in zip(cb, ca):
+        if t not in ('YMRA', 'PRPM', 'TRI3') and x != y:
+            errs.append(f'extras: chunk {t} changed')
+    B, A = dict(cb), dict(ca)
+    want = f'multimaps/Cooperative/{stem}.army'.encode('latin1')
+    if A['YMRA'] != struct.pack('<H', len(want)) + want:
+        errs.append('extras: YMRA does not point at the army file')
+    pb, pa = mapf.props(B['PRPM']), mapf.props(A['PRPM'])
+    for k in set(pb) | set(pa):
+        if k in ('LocalizationFile', 'MaxOfficers'):
+            continue
+        if pb.get(k) != pa.get(k):
+            errs.append(f'extras: PRPM {k} changed')
+    if pa.get('MaxOfficers', 0) < pb.get('MaxOfficers', 0):
+        errs.append('extras: MaxOfficers lowered')
+    tb, ta = triggers.parse(B['TRI3']), triggers.parse(A['TRI3'])
+    banner = files.get('loc') is not None
+    if banner:
+        if pa.get('LocalizationFile') != f'multimaps\\Cooperative\\{stem}.txt':
+            errs.append('extras: LocalizationFile not redirected')
+        n = len(tb['triggers'])
+        if triggers.build(dict(ta, triggers=ta['triggers'][:n])) != B['TRI3']:
+            errs.append('extras: original triggers changed')
+        added = ta['triggers'][n:]
+        if [t['name'] for t in added] != [t['name'] for t in coop_extras.banner_triggers()]:
+            errs.append('extras: unexpected added triggers')
+        loc = files['loc']
+        orig = coop_extras.read_loc(coopify.game_root(), pb.get('LocalizationFile'))
+        if orig is None or not loc.startswith(orig):
+            errs.append('extras: localization file is not the original text plus additions')
+        for t in added:
+            tid = t['actions'][0]['f'][10][0]
+            if tid not in loc.splitlines():
+                errs.append(f'extras: text id {tid} missing from the localization file')
+    else:
+        if pa.get('LocalizationFile') != pb.get('LocalizationFile') or A['TRI3'] != B['TRI3']:
+            errs.append('extras: banner changes without a localization file')
+    # army file: sections, keys, real unit names from the mission's own data
+    secs = re.findall(r'^\[(\w+)\]', files['army'], re.M)
+    if secs != list(coop_extras.TIERS):
+        errs.append(f'extras: army sections {secs}')
+    names = set(re.findall(r'^(?:GE|US|SU)_\d\d = (.+)$', files['army'], re.M))
+    for u in names:
+        if not re.match(r'^(Ge|Su|SU|Wa|Fr) ', u):
+            errs.append(f'extras: odd unit name {u!r} in army')
+    return errs
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -196,6 +254,7 @@ def main():
                   for e in coopify.pak.load(os.path.join(coopify.game_root(), 'system-rftb.pak'))
                   if e['size'] and re.match(r'maps/(german|western)/add_', e['name'])]
     total = 0
+    lookup = coop_extras.make_lookup(coopify.game_root(), coopify.load_map, coopify.all_mission_names())
     for nm in names:
         src, base = coopify.load_map(nm)
         try:
@@ -204,6 +263,9 @@ def main():
             print(f'SKIP {nm} ({ex})')
             continue
         errs = check(src, out, a.players, rep.perm)
+        stem = f'({a.players}) Coop {base}'
+        after, files, _ = coop_extras.apply(out, src, stem, a.players, coopify.game_root(), lookup, base)
+        errs += check_extras(out, after, files, a.players, stem)
         total += len(errs)
         print(f"{'OK  ' if not errs else 'FAIL'} {nm}" + ('' if not errs else f' ({len(errs)})'))
         for e in errs[:8]:

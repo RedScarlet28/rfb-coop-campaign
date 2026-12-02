@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0 (2026-12-02)
+- **Starting army** in place of the single-player unit picker. Each map gets an army file built from the mission's picker data (slot counts and core roster). The lobby setting *Your starting army's size* chooses Low (single-player army split between players), Average (full army each) or High (more).
+- **Difficulty banner**: a message a few seconds into each mission shows each PC's difficulty. Multiplayer uses the difficulty last chosen in Single Player > Campaign (Easy if never opened) and doesn't sync it, so all players must match.
+- Lobby info text explains both.
+- `uninstall.bat` also removes the new `.army` and `.txt` files. `coopify.py --no-extras` builds maps without them.
+
 ## v1.0.0 (2026-12-01)
 First release.
 - Co-op conversions of all 25 base-game campaign missions and the 12 Rush for the Bomb add-on missions, for 2, 3 and 4 players (108 maps).
