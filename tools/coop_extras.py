@@ -190,6 +190,10 @@ def build_army(mapunits, humans, fallback_rosters=()):
         tiers['SMALL'] += sp[:share]
         tiers['AVERAGE'] += sp[share:]
         tiers['LARGE'] += extra + sp[:share]
+    if not tiers['AVERAGE'] and tiers['SMALL']:
+        # The single-player army is so small that each player's Low share already uses all of it
+        # (e.g. ger_2: 1 unit). Give Average the same share again so every step is bigger than the last.
+        tiers['AVERAGE'] = list(tiers['SMALL'])
     summary = {'green': green, 'red': red, 'roster': len(roster),
                'per_player': {t: sum(len(tiers[x]) for x in TIERS[:i + 1]) for i, t in enumerate(TIERS)},
                'officers_max': sum(1 for u in sum(tiers.values(), []) if unit_kind(u) == 'officer')}
