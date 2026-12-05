@@ -1,5 +1,7 @@
 # Rush for Berlin: Co-op Campaign
 
+![Rush for the Bomb co-op gameplay](media/coop-showcase.gif)
+
 Play the **Rush for Berlin Gold** single-player campaigns together with friends: 2, 3 or 4 players, through the game's own **Cooperative** multiplayer mode.
 
 Includes all 25 base-game missions (German, Soviet, Western Allies, French) plus the 12 **Rush for the Bomb** add-on missions: 108 co-op maps in total.
